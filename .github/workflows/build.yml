@@ -4,6 +4,7 @@ env:
   # A fixed version used for testing, so that the builds don't
   # spontaneously break after a few years.
   RUST_VERSION: "1.90.0"
+  MIN_RUST_VERSION: "1.85.0"
   CARGO_TERM_COLOR: always
 
 jobs:
@@ -49,6 +50,21 @@ jobs:
         run: rustup install ${RUST_VERSION}
       - name: check
         run: cargo +${RUST_VERSION} test
+
+  # Validate minimum supported Rust version declared in `Cargo.toml`.
+  # Note that warnings are allowed as some may appear due to backwards
+  # compatiblity issues.
+  minimum-supported:
+    name: Minimum version
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Install rust version
+        run: rustup install ${MIN_RUST_VERSION}
+      - name: check
+        run: cargo +${MIN_RUST_VERSION} check --all-features
+      - name: check
+        run: cargo +${MIN_RUST_VERSION} test --all-features
 
   # Run tests on macOS.
   test-macos:
