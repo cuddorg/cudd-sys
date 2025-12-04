@@ -1,6 +1,6 @@
 [package]
 name = "cudd-sys"
-version = "1.1.1"
+version = "1.1.2-alpha.1"
 edition = "2024"
 authors = ["Philip Lewis <pcl@pclewis.com>"]
 build = "build.rs"
