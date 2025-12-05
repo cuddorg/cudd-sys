@@ -7,6 +7,9 @@ build = "build.rs"
 description = "Bindings for CU Decision Diagram library (CUDD)"
 repository = "https://github.com/pclewis/cudd-sys"
 license = "CC0-1.0"
+# This is the minimum version that support Rust 2024. If you ever 
+# increase this version, please also update in both Github Actions workflows.
+rust-version = "1.85"
 
 [dependencies]
 libc = "0.2"
